@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏠 PANDAWA LAND 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+        }
+
+        .app-container {
+            background: #ffffff;
+            max-width: 520px;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.04);
+            padding-bottom: 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 14px 16px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .header .logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+            border: 2px solid #e8ecf0;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .header .logo-img:hover {
+            transform: scale(1.02);
+        }
+
+        .header .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header .logo-img .logo-placeholder {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .header .logo-img .logo-upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(2px);
+        }
+
+        .header .logo-img:hover .logo-upload-overlay {
+            display: flex;
+        }
+
+        .header .logo-img .logo-upload-overlay.show {
+            display: flex;
+        }
+
+        .header .logo-upload-input {
+            display: none;
+        }
+
+        .header .logo-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #1a1a2e;
+            letter-spacing: -0.5px;
+        }
+
+        .header .logo-text span {
+            font-size: 10px;
+            color: #8e8ea0;
+            display: block;
+            margin-top: -2px;
+        }
+
+        .header .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #1a1a2e;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .header .actions .icon-btn:hover {
+            background: #f0f2f5;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 16px 16px 12px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: #fff;
+            margin: 0 0 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+
+        .hero .hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .hero .hero-title:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero .hero-alamat {
+            font-size: 13px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            display: block;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .hero .hero-alamat:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero .hero-alamat i {
+            margin-right: 6px;
+            font-size: 12px;
+        }
+
+        .hero .hero-alamat .copy-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            cursor: pointer;
+            margin-left: 6px;
+            transition: background 0.2s;
+        }
+
+        .hero .hero-alamat .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero .badge-hero {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .hero .badge-hero:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===== SLIDER FOTO ===== */
+        .slider-section {
+            padding: 0 16px 12px;
+        }
+
+        .slider-container {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f0f2f5;
+            height: 200px;
+        }
+
+        .slider-container .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-container .slides .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #d1d5db;
+            background: #f0f2f5;
+            position: relative;
+        }
+
+        .slider-container .slides .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-container .slides .slide .slide-placeholder {
+            text-align: center;
+        }
+
+        .slider-container .slides .slide .slide-placeholder .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .slider-container .slides .slide .slide-placeholder span {
+            font-size: 12px;
+            color: #8e8ea0;
+        }
+
+        .slider-container .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-container .slider-btn:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .slider-container .slider-btn.prev {
+            left: 8px;
+        }
+
+        .slider-container .slider-btn.next {
+            right: 8px;
+        }
+
+        .slider-container .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .slider-container .slider-dots .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-container .slider-dots .dot.active {
+            background: #fff;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .slider-upload {
+            display: none;
+            margin-top: 8px;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .slider-upload.show {
+            display: flex;
+        }
+
+        .slider-upload input[type="file"] {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 11px;
+            background: #f8f9fc;
+        }
+
+        .slider-upload button {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #ef4444;
+            color: #fff;
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* ===== ABOUT PANDAWA ===== */
+        .about-pandawa {
+            padding: 0 16px 12px;
+        }
+
+        .about-pandawa .about-card {
+            background: #f8f9fc;
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .about-pandawa .about-card .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .about-pandawa .about-card .title .edit-btn-about {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1a73e8;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .about-pandawa .about-card .title .edit-btn-about:hover {
+            background: #eff6ff;
+        }
+
+        .about-pandawa .about-card .about-desc-text {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-top: 4px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .about-pandawa .about-card .about-desc-text:hover {
+            background: #f0f2f5;
+        }
+
+        .about-pandawa .about-card .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .about-pandawa .about-card .row:last-child {
+            border-bottom: none;
+        }
+
+        .about-pandawa .about-card .row .label {
+            font-weight: 500;
+            color: #8e8ea0;
+        }
+
+        .about-pandawa .about-card .row .value {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .about-pandawa .about-card .row .value.editable {
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .about-pandawa .about-card .row .value.editable:hover {
+            background: #e5e7eb;
+        }
+
+        .about-pandawa .about-edit {
+            display: none;
+            margin-top: 8px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .about-pandawa .about-edit.show {
+            display: flex;
+        }
+
+        .about-pandawa .about-edit textarea {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 12px;
+            outline: none;
+            background: #ffffff;
+            resize: vertical;
+            min-height: 60px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .about-pandawa .about-edit textarea:focus {
+            border-color: #1a73e8;
+        }
+
+        .about-pandawa .about-edit button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #1a73e8;
+            color: #fff;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .about-pandawa .about-edit button:hover {
+            background: #1557b0;
+        }
+
+        .about-pandawa .about-edit button.cancel {
+            background: #ef4444;
+        }
+
+        .about-pandawa .about-edit button.cancel:hover {
+            background: #dc2626;
+        }
+
+        /* ===== SEARCH & FILTER ===== */
+        .search-section {
+            padding: 0 16px 12px;
+        }
+
+        .search-wrap {
+            display: flex;
+            align-items: center;
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 0 14px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .search-wrap:focus-within {
+            border-color: #1a73e8;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.08);
+        }
+
+        .search-wrap i {
+            color: #8e8ea0;
+            font-size: 15px;
+        }
+
+        .search-wrap input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: #1a1a2e;
+            outline: none;
+            font-weight: 500;
+        }
+
+        .search-wrap input::placeholder {
+            color: #b0b0b8;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs .filter-btn {
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            font-size: 10px;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-tabs .filter-btn.active {
+            background: #1a73e8;
+            color: #fff;
+            border-color: #1a73e8;
+        }
+
+        .filter-tabs .filter-btn:hover:not(.active) {
+            border-color: #1a73e8;
+            color: #1a73e8;
+        }
+
+        /* ===== PROPERTY LIST ===== */
+        .property-list {
+            padding: 0 16px 0px;
+        }
+
+        .property-list .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .property-list .section-title h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .property-list .section-title span {
+            font-size: 12px;
+            color: #8e8ea0;
+        }
+
+        /* ===== PROPERTY CARD ===== */
+        .property-card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e8ecf0;
+            overflow: hidden;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .property-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .property-card .image-wrap {
+            position: relative;
+            height: 150px;
+            background: #f0f2f5;
+            overflow: hidden;
+        }
+
+        .property-card .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .property-card .image-wrap .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 36px;
+            color: #d1d5db;
+        }
+
+        .property-card .image-wrap .badge-status {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .property-card .image-wrap .badge-status.tersedia {
+            background: #22c55e;
+        }
+
+        .property-card .image-wrap .badge-status.terisi {
+            background: #ef4444;
+        }
+
+        .property-card .image-wrap .badge-status.kosong {
+            background: #f59e0b;
+        }
+
+        .property-card .image-wrap .badge-subsidi {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .property-card .details {
+            padding: 10px 14px 12px;
+        }
+
+        .property-card .details .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .property-card .details .location {
+            font-size: 11px;
+            color: #8e8ea0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .property-card .details .price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1a73e8;
+            margin-top: 2px;
+        }
+
+        .property-card .details .price span {
+            font-size: 11px;
+            font-weight: 400;
+            color: #8e8ea0;
+        }
+
+        .property-card .details .specs {
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .property-card .details .specs span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .property-card .details .admin-actions {
+            display: none;
+            gap: 6px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .property-card .details .admin-actions.show {
+            display: flex;
+        }
+
+        .property-card .details .admin-actions button {
+            flex: 1;
+            padding: 5px;
+            border: none;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .property-card .details .admin-actions .edit-btn {
+            background: #eff6ff;
+            color: #1a73e8;
+        }
+
+        .property-card .details .admin-actions .delete-btn {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        /* ===== ADMIN OVERLAY ===== */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 30;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .admin-overlay.show {
+            display: flex;
+        }
+
+        .admin-overlay .modal {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px 24px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .admin-overlay .modal .lock-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .admin-overlay .modal h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .admin-overlay .modal .sub {
+            color: #8e8ea0;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .admin-overlay .modal input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .admin-overlay .modal input:focus {
+            border-color: #1a73e8;
+        }
+
+        .admin-overlay .modal button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .admin-overlay .modal .error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        .admin-overlay .modal .attempts {
+            color: #8e8ea0;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 10px 20px;
+            color: #fff;
+            font-size: 13px;
+            z-index: 40;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            animation: toastIn 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid #22c55e;
+        }
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+        .toast.warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 400px) {
+            .header .logo-text h1 {
+                font-size: 15px;
+            }
+            .hero .hero-title {
+                font-size: 17px;
+            }
+            .property-card .image-wrap {
+                height: 120px;
+            }
+            .property-card .details .price {
+                font-size: 14px;
+            }
+            .slider-container {
+                height: 160px;
+            }
+            .filter-tabs .filter-btn {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+            .about-pandawa .about-card .row {
+                font-size: 11px;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .about-pandawa .about-edit textarea {
+                min-height: 50px;
+            }
+            .hero .hero-alamat {
+                font-size: 11px;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-img" id="logoContainer">
+                    <span class="logo-placeholder" id="logoPlaceholder">🏠</span>
+                    <img id="logoImg" style="display:none;" alt="Logo">
+                    <div class="logo-upload-overlay" id="logoUploadOverlay" onclick="document.getElementById('logoFileInput').click()">
+                        <i class="fas fa-upload"></i> Ganti
+                    </div>
+                    <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="uploadLogo(event)">
+                    <button onclick="removeLogo()" style="position:absolute;bottom:2px;right:2px;background:rgba(239,68,68,0.8);border:none;border-radius:50%;width:18px;height:18px;color:#fff;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:6;" id="removeLogoBtn" title="Hapus Logo">✕</button>
+                </div>
+                <div class="logo-text">
+                    <h1>PANDAWA LAND 3</h1>
+                    <span>Perumahan Eksklusif & Terjangkau</span>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="icon-btn" onclick="toggleAdmin()" title="Admin Panel">
+                    <i class="fas fa-user-shield"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== HERO ===== -->
+        <div class="hero">
+            <div class="hero-title" id="heroTitle" onclick="editHero('title')">🏠 Rumah Subsidi DP 0%</div>
+            <span class="hero-alamat" id="heroAlamat" onclick="editHero('alamat')">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="alamatText">https://share.google/M4woEqiGXiXYWjHjX</span>
+                <button class="copy-btn" onclick="copyAlamat(event)">📋 Copy</button>
+            </span>
+            <span class="badge-hero" id="heroBadge" onclick="editHero('badge')">🔥 Promo Terbatas!</span>
+        </div>
+
+        <!-- ===== SLIDER FOTO ===== -->
+        <div class="slider-section">
+            <div class="slider-container" id="sliderContainer">
+                <div class="slides" id="slides">
+                    <div class="slide">
+                        <div class="slide-placeholder">
+                            <span class="icon">🏠</span>
+                            <span>Foto Perumahan</span>
+                            <span style="font-size:10px;display:block;color:#b0b0b8;">Upload foto untuk slider</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="moveSlide(-1)">‹</button>
+                <button class="slider-btn next" onclick="moveSlide(1)">›</button>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+            <div class="slider-upload" id="sliderUploadArea">
+                <input type="file" id="sliderInput" accept="image/*" multiple onchange="uploadSliderImages(event)">
+                <button onclick="removeAllSlides()">🗑️ Hapus Semua</button>
+            </div>
+        </div>
+
+        <!-- ===== ABOUT PANDAWA ===== -->
+        <div class="about-pandawa">
+            <div class="about-card">
+                <div class="title">
+                    <span>🏛️ Tentang Pandawa</span>
+                    <button class="edit-btn-about" id="editDescBtn" onclick="editAboutDesc()" style="display:none;">✏️ Edit</button>
+                </div>
+                <div class="about-desc-text" id="aboutDescDisplay" onclick="editAboutDesc()">
+                    Pandawa adalah pengembang properti terpercaya yang berkomitmen menyediakan rumah subsidi berkualitas dengan harga terjangkau. Berdiri sejak 2020, kami telah membantu ribuan keluarga memiliki rumah impian.
+                </div>
+                <div class="about-edit" id="aboutDescEdit">
+                    <textarea id="aboutDescInput" placeholder="Tulis deskripsi tentang Pandawa...">Pandawa adalah pengembang properti terpercaya yang berkomitmen menyediakan rumah subsidi berkualitas dengan harga terjangkau. Berdiri sejak 2020, kami telah membantu ribuan keluarga memiliki rumah impian.</textarea>
+                    <button onclick="saveAboutDesc()">💾 Simpan</button>
+                    <button class="cancel" onclick="cancelAboutDesc()">✕</button>
+                </div>
+
+                <div style="margin-top:8px;border-top:1px solid #f0f0f0;padding-top:8px;">
+                    <div class="row">
+                        <span class="label">📅 Tahun Berdiri</span>
+                        <span class="value editable" id="tahunBerdiri" onclick="editAbout('tahun')">2020</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">📍 Kota</span>
+                        <span class="value editable" id="kota" onclick="editAbout('kota')">Kediri</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">📞 No WhatsApp</span>
+                        <span class="value editable" id="noWa" onclick="editAbout('wa')">+62 857-0457-1997</span>
+                    </div>
+                </div>
+
+                <div class="about-edit" id="aboutEdit">
+                    <input type="text" id="aboutEditInput" placeholder="Masukkan nilai baru...">
+                    <button onclick="saveAboutEdit()">💾 Simpan</button>
+                    <button class="cancel" onclick="cancelAboutEdit()">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SEARCH & FILTER ===== -->
+        <div class="search-section">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari lokasi atau nama perumahan..." oninput="filterProperties()">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Semua</button>
+                <button class="filter-btn" data-filter="tersedia" onclick="setFilter('tersedia')">Tersedia</button>
+                <button class="filter-btn" data-filter="terisi" onclick="setFilter('terisi')">Terisi</button>
+                <button class="filter-btn" data-filter="kosong" onclick="setFilter('kosong')">Kosong</button>
+                <button class="filter-btn" data-filter="subsidi" onclick="setFilter('subsidi')">Subsidi</button>
+            </div>
+        </div>
+
+        <!-- ===== PROPERTY LIST ===== -->
+        <div class="property-list">
+            <div class="section-title">
+                <h2>🏘️ Daftar Properti</h2>
+                <span id="propertyCount">0 properti</span>
+            </div>
+            <div id="propertyContainer"></div>
+        </div>
+
+        <!-- ===== ADMIN OVERLAY ===== -->
+        <div class="admin-overlay" id="adminOverlay">
+            <div class="modal">
+                <div class="lock-icon">🔒</div>
+                <h3>Panel Admin</h3>
+                <div class="sub">Masukkan kata sandi untuk mengelola konten</div>
+                <input type="password" id="adminPassword" placeholder="Masukkan kata sandi..." autofocus>
+                <button onclick="checkAdminPassword()">🔓 Buka Panel</button>
+                <div class="error" id="adminError"></div>
+                <div class="attempts" id="adminAttempts">Percobaan tersisa: 2</div>
+                <div style="margin-top:8px;font-size:11px;color:#8e8ea0;">💡 Klik logo "Pandawa Land 3" untuk admin</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA - SEMUA TERSIMPAN DI LOCALSTORAGE
+        // ============================================================
+        let properties = [];
+        let currentFilter = 'all';
+        let isAdminMode = false;
+        let adminAttempts = 2;
+        let aboutEditing = null;
+        let slideImages = [];
+        let currentSlide = 0;
+        let isDescEditing = false;
+        let heroEditing = null;
+        const CORRECT_PASSWORD = 'p1a2n3d4a5w6a7sukses';
+
+        // ============================================================
+        // INIT - LOAD SEMUA DATA DARI LOCALSTORAGE
+        // ============================================================
+        function loadProperties() {
+            try {
+                const saved = localStorage.getItem('pandawa_properties');
+                if (saved) {
+                    properties = JSON.parse(saved);
+                } else {
+                    properties = [{
+                        id: 1,
+                        nama: 'Pandawa Land 3 - Blok A',
+                        lokasi: 'Kediri',
+                        harga: 166000000,
+                        luasTanah: 60,
+                        luasBangunan: 30,
+                        kamar: 2,
+                        kamarMandi: 1,
+                        status: 'tersedia',
+                        subsidi: true,
+                        deskripsi: 'Rumah subsidi tipe 30/60. Harga 166 juta, DP 0%, cicilan 1 jutaan per bulan.',
+                        gambar: '',
+                        category: 'rumah'
+                    }, {
+                        id: 2,
+                        nama: 'Pandawa Land 3 - Blok B',
+                        lokasi: 'Kediri',
+                        harga: 166000000,
+                        luasTanah: 60,
+                        luasBangunan: 30,
+                        kamar: 2,
+                        kamarMandi: 1,
+                        status: 'tersedia',
+                        subsidi: true,
+                        deskripsi: 'Rumah subsidi tipe 30/60. Booking 1,5jt, DP 6jt, Biaya proses 25jt.',
+                        gambar: '',
+                        category: 'rumah'
+                    }, {
+                        id: 3,
+                        nama: 'Pandawa Land 3 - Blok C',
+                        lokasi: 'Kediri',
+                        harga: 166000000,
+                        luasTanah: 60,
+                        luasBangunan: 30,
+                        kamar: 2,
+                        kamarMandi: 1,
+                        status: 'tersedia',
+                        subsidi: true,
+                        deskripsi: 'Perumahan subsidi dekat Ponpes Lirboyo. Harga 166 juta, DP 0%.',
+                        gambar: '',
+                        category: 'rumah'
+                    }, {
+                        id: 4,
+                        nama: 'Pandawa Land 3 - Blok D',
+                        lokasi: 'Kediri',
+                        harga: 166000000,
+                        luasTanah: 60,
+                        luasBangunan: 30,
+                        kamar: 2,
+                        kamarMandi: 1,
+                        status: 'tersedia',
+                        subsidi: true,
+                        deskripsi: 'Lokasi strategis Mojoroto, Kediri. Harga 166 juta, DP 0%.',
+                        gambar: '',
+                        category: 'rumah'
+                    }];
+                    saveProperties();
+                }
+            } catch (e) {
+                properties = [];
+            }
+            renderProperties();
+            loadLogo();
+            loadSlider();
+            loadAbout();
+            loadAboutDesc();
+            loadHero();
+        }
+
+        function saveProperties() {
+            localStorage.setItem('pandawa_properties', JSON.stringify(properties));
+        }
+
+        // ============================================================
+        // RENDER
+        // ============================================================
+        function renderProperties() {
+            const container = document.getElementById('propertyContainer');
+            const countEl = document.getElementById('propertyCount');
+
+            let filtered = properties;
+
+            if (currentFilter === 'tersedia') filtered = filtered.filter(p => p.status === 'tersedia');
+            else if (currentFilter === 'terisi') filtered = filtered.filter(p => p.status === 'terisi');
+            else if (currentFilter === 'kosong') filtered = filtered.filter(p => p.status === 'kosong');
+            else if (currentFilter === 'subsidi') filtered = filtered.filter(p => p.subsidi === true);
+
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (searchVal) {
+                filtered = filtered.filter(p =>
+                    p.nama.toLowerCase().includes(searchVal) ||
+                    p.lokasi.toLowerCase().includes(searchVal)
+                );
+            }
+
+            countEl.textContent = filtered.length + ' properti';
+
+            if (filtered.length === 0) {
+                container.innerHTML =
+                    `<div style="text-align:center;padding:40px 0;color:#8e8ea0;font-size:14px;">🏠 Tidak ada properti ditemukan</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => `
+                <div class="property-card">
+                    <div class="image-wrap">
+                        ${p.gambar ? `<img src="${p.gambar}" alt="${p.nama}">` : `<div class="no-image">🏠</div>`}
+                        <span class="badge-status ${p.status}">${p.status === 'tersedia' ? 'Tersedia' : p.status === 'terisi' ? 'Terisi' : 'Kosong'}</span>
+                        ${p.subsidi ? `<span class="badge-subsidi">🏷️ SUBSIDI</span>` : ''}
+                    </div>
+                    <div class="details">
+                        <div class="title">${p.nama}</div>
+                        <div class="location"><i class="fas fa-map-marker-alt" style="font-size:10px;color:#8e8ea0;"></i> ${p.lokasi}</div>
+                        <div class="price">${formatRupiah(p.harga)} ${p.subsidi ? '<span>🌱 Subsidi</span>' : ''}</div>
+                        <div class="specs">
+                            ${p.luasTanah > 0 ? `<span>📐 ${p.luasTanah} m²</span>` : ''}
+                            ${p.luasBangunan > 0 ? `<span>🏠 ${p.luasBangunan} m²</span>` : ''}
+                            ${p.kamar > 0 ? `<span>🛏️ ${p.kamar}</span>` : ''}
+                            ${p.kamarMandi > 0 ? `<span>🚿 ${p.kamarMandi}</span>` : ''}
+                        </div>
+                        <div class="admin-actions ${isAdminMode ? 'show' : ''}">
+                            <button class="edit-btn" onclick="editProperty(${p.id})">✏️ Edit</button>
+                            <button class="delete-btn" onclick="deleteProperty(${p.id})">🗑️ Hapus</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // FORMAT RUPIAH
+        // ============================================================
+        function formatRupiah(num) {
+            return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // ============================================================
+        // FILTERS
+        // ============================================================
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(el => {
+                el.classList.toggle('active', el.dataset.filter === filter);
+            });
+            renderProperties();
+        }
+
+        function filterProperties() {
+            renderProperties();
+        }
+
+        // ============================================================
+        // LOGO (Admin Only)
+        // ============================================================
+        function loadLogo() {
+            try {
+                const saved = localStorage.getItem('pandawa_logo');
+                const img = document.getElementById('logoImg');
+                const placeholder = document.getElementById('logoPlaceholder');
+                const removeBtn = document.getElementById('removeLogoBtn');
+
+                if (saved && saved !== 'null' && saved !== '') {
+                    img.src = saved;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    document.getElementById('logoUploadOverlay').classList.add('show');
+                    removeBtn.style.display = 'flex';
+                } else {
+                    img.style.display = 'none';
+                    img.src = '';
+                    placeholder.style.display = 'block';
+                    document.getElementById('logoUploadOverlay').classList.remove('show');
+                    removeBtn.style.display = 'none';
+                }
+            } catch (e) {}
+        }
+
+        function uploadLogo(event) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = e.target.result;
+                        localStorage.setItem('pandawa_logo', data);
+                        const img = document.getElementById('logoImg');
+                        const placeholder = document.getElementById('logoPlaceholder');
+                        const removeBtn = document.getElementById('removeLogoBtn');
+                        img.src = data;
+                        img.style.display = 'block';
+                        placeholder.style.display = 'none';
+                        document.getElementById('logoUploadOverlay').classList.add('show');
+                        removeBtn.style.display = 'flex';
+                        showToast('✅ Logo berhasil diupload!', 'success');
+                    } catch (err) {
+                        showToast('❌ Gagal upload logo', 'error');
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+            event.target.value = '';
+        }
+
+        function removeLogo() {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+            localStorage.removeItem('pandawa_logo');
+            const img = document.getElementById('logoImg');
+            const placeholder = document.getElementById('logoPlaceholder');
+            const removeBtn = document.getElementById('removeLogoBtn');
+            img.style.display = 'none';
+            img.src = '';
+            placeholder.style.display = 'block';
+            document.getElementById('logoUploadOverlay').classList.remove('show');
+            removeBtn.style.display = 'none';
+            showToast('🗑️ Logo dihapus', 'error');
+        }
+
+        // ============================================================
+        // SLIDER FOTO (Admin Only)
+        // ============================================================
+        function loadSlider() {
+            try {
+                const saved = localStorage.getItem('pandawa_slider');
+                if (saved) {
+                    slideImages = JSON.parse(saved);
+                    renderSlider();
+                }
+            } catch (e) {
+                slideImages = [];
+            }
+        }
+
+        function saveSlider() {
+            localStorage.setItem('pandawa_slider', JSON.stringify(slideImages));
+            renderSlider();
+        }
+
+        function renderSlider() {
+            const slides = document.getElementById('slides');
+            const dots = document.getElementById('sliderDots');
+
+            if (slideImages.length === 0) {
+                slides.innerHTML = `
+                    <div class="slide">
+                        <div class="slide-placeholder">
+                            <span class="icon">🏠</span>
+                            <span>Foto Perumahan</span>
+                            <span style="font-size:10px;display:block;color:#b0b0b8;">Upload foto untuk slider</span>
+                        </div>
+                    </div>
+                `;
+                dots.innerHTML = '';
+                currentSlide = 0;
+                return;
+            }
+
+            slides.innerHTML = slideImages.map(img => `
+                <div class="slide">
+                    <img src="${img}" alt="Foto Perumahan">
+                </div>
+            `).join('');
+
+            dots.innerHTML = slideImages.map((_, i) => `
+                <div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>
+            `).join('');
+
+            currentSlide = 0;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const slides = document.getElementById('slides');
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            document.querySelectorAll('.slider-dots .dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            const total = slideImages.length || 1;
+            currentSlide = (currentSlide + direction + total) % total;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function uploadSliderImages(event) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            let loaded = 0;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    slideImages.push(e.target.result);
+                    loaded++;
+                    if (loaded === files.length) {
+                        saveSlider();
+                        showToast('✅ ' + files.length + ' foto berhasil diupload!', 'success');
+                        event.target.value = '';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeAllSlides() {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+            if (slideImages.length === 0) {
+                showToast('⚠️ Tidak ada foto!', 'warning');
+                return;
+            }
+            if (confirm('Hapus semua foto slider?')) {
+                slideImages = [];
+                saveSlider();
+                showToast('🗑️ Semua foto dihapus!', 'error');
+            }
+        }
+
+        // ============================================================
+        // HERO - TITLE, ALAMAT, BADGE (Admin Only - Auto Save)
+        // ============================================================
+        function loadHero() {
+            try {
+                const title = localStorage.getItem('pandawa_hero_title');
+                const alamat = localStorage.getItem('pandawa_hero_alamat');
+                const badge = localStorage.getItem('pandawa_hero_badge');
+
+                if (title) document.getElementById('heroTitle').textContent = title;
+                if (alamat) {
+                    document.getElementById('alamatText').textContent = alamat;
+                    document.getElementById('heroAlamat').dataset.alamat = alamat;
+                }
+                if (badge) document.getElementById('heroBadge').textContent = badge;
+            } catch (e) {}
+        }
+
+        function editHero(field) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+
+            const el = document.getElementById(field === 'title' ? 'heroTitle' : field === 'badge' ? 'heroBadge' : 'alamatText');
+            const currentValue = el.textContent;
+
+            let newValue;
+            if (field === 'alamat') {
+                newValue = prompt('Edit alamat Google Maps:\n(link atau deskripsi lokasi)', currentValue);
+            } else {
+                newValue = prompt(field === 'title' ? 'Edit judul hero:' : 'Edit badge hero:', currentValue);
+            }
+
+            if (newValue !== null && newValue.trim() !== '') {
+                const key = field === 'title' ? 'pandawa_hero_title' : field === 'badge' ? 'pandawa_hero_badge' :
+                    'pandawa_hero_alamat';
+                localStorage.setItem(key, newValue.trim());
+                el.textContent = newValue.trim();
+                if (field === 'alamat') {
+                    document.getElementById('heroAlamat').dataset.alamat = newValue.trim();
+                }
+                showToast('✅ Hero berhasil diupdate!', 'success');
+            }
+        }
+
+        function copyAlamat(e) {
+            e.stopPropagation();
+            const alamat = document.getElementById('alamatText').textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(alamat).then(() => {
+                    showToast('📋 Alamat disalin!', 'success');
+                }).catch(() => {
+                    fallbackCopy(alamat);
+                });
+            } else {
+                fallbackCopy(alamat);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('input');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 Alamat disalin!', 'success');
+            } catch (e) {
+                showToast('❌ Gagal menyalin', 'error');
+            }
+            temp.remove();
+        }
+
+        // ============================================================
+        // ABOUT DESKRIPSI PANDAWA (Admin Only - Auto Save)
+        // ============================================================
+        function loadAboutDesc() {
+            try {
+                const desc = localStorage.getItem('pandawa_about_desc');
+                if (desc) {
+                    document.getElementById('aboutDescDisplay').textContent = desc;
+                    document.getElementById('aboutDescInput').value = desc;
+                }
+            } catch (e) {}
+        }
+
+        function editAboutDesc() {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+
+            const display = document.getElementById('aboutDescDisplay');
+            const edit = document.getElementById('aboutDescEdit');
+            const btn = document.getElementById('editDescBtn');
+
+            display.style.display = 'none';
+            edit.classList.add('show');
+            btn.textContent = '✕ Batal';
+            btn.onclick = cancelAboutDesc;
+
+            document.getElementById('aboutDescInput').focus();
+        }
+
+        function saveAboutDesc() {
+            const text = document.getElementById('aboutDescInput').value.trim();
+            if (!text) {
+                showToast('⚠️ Masukkan deskripsi!', 'error');
+                return;
+            }
+
+            localStorage.setItem('pandawa_about_desc', text);
+            document.getElementById('aboutDescDisplay').textContent = text;
+            document.getElementById('aboutDescDisplay').style.display = 'block';
+            document.getElementById('aboutDescEdit').classList.remove('show');
+
+            const btn = document.getElementById('editDescBtn');
+            btn.textContent = '✏️ Edit';
+            btn.onclick = editAboutDesc;
+
+            showToast('✅ Deskripsi berhasil disimpan!', 'success');
+        }
+
+        function cancelAboutDesc() {
+            document.getElementById('aboutDescDisplay').style.display = 'block';
+            document.getElementById('aboutDescEdit').classList.remove('show');
+
+            const btn = document.getElementById('editDescBtn');
+            btn.textContent = '✏️ Edit';
+            btn.onclick = editAboutDesc;
+
+            showToast('❌ Edit dibatalkan', 'warning');
+        }
+
+        // ============================================================
+        // ABOUT DETAIL (Admin Only - Auto Save)
+        // ============================================================
+        function loadAbout() {
+            try {
+                const tahun = localStorage.getItem('pandawa_tahun');
+                const kota = localStorage.getItem('pandawa_kota');
+                const wa = localStorage.getItem('pandawa_wa');
+
+                if (tahun) document.getElementById('tahunBerdiri').textContent = tahun;
+                if (kota) document.getElementById('kota').textContent = kota;
+                if (wa) document.getElementById('noWa').textContent = wa;
+            } catch (e) {}
+        }
+
+        function editAbout(field) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+
+            aboutEditing = field;
+            const el = document.getElementById(field === 'tahun' ? 'tahunBerdiri' : field === 'kota' ? 'kota' : 'noWa');
+            const currentValue = el.textContent;
+
+            document.getElementById('aboutEditInput').value = currentValue;
+            document.getElementById('aboutEdit').classList.add('show');
+            document.getElementById('aboutEditInput').focus();
+            document.getElementById('aboutEditInput').select();
+
+            document.querySelectorAll('.about-card .value').forEach(v => v.style.border = 'none');
+            el.style.border = '2px solid #1a73e8';
+            el.style.borderRadius = '4px';
+        }
+
+        function saveAboutEdit() {
+            const value = document.getElementById('aboutEditInput').value.trim();
+            if (!value) {
+                showToast('⚠️ Masukkan nilai!', 'error');
+                return;
+            }
+
+            const key = aboutEditing === 'tahun' ? 'pandawa_tahun' : aboutEditing === 'kota' ? 'pandawa_kota' :
+                'pandawa_wa';
+            const elId = aboutEditing === 'tahun' ? 'tahunBerdiri' : aboutEditing === 'kota' ? 'kota' : 'noWa';
+
+            localStorage.setItem(key, value);
+            document.getElementById(elId).textContent = value;
+
+            document.getElementById('aboutEdit').classList.remove('show');
+            document.querySelectorAll('.about-card .value').forEach(v => v.style.border = 'none');
+            aboutEditing = null;
+
+            showToast('✅ Data berhasil diupdate!', 'success');
+        }
+
+        function cancelAboutEdit() {
+            document.getElementById('aboutEdit').classList.remove('show');
+            document.querySelectorAll('.about-card .value').forEach(v => v.style.border = 'none');
+            aboutEditing = null;
+        }
+
+        // ============================================================
+        // ADMIN
+        // ============================================================
+        function toggleAdmin() {
+            if (isAdminMode) {
+                isAdminMode = false;
+                document.getElementById('adminOverlay').classList.remove('show');
+                renderProperties();
+                document.getElementById('sliderUploadArea').classList.remove('show');
+                document.getElementById('editDescBtn').style.display = 'none';
+                showToast('🔒 Mode admin dinonaktifkan', 'warning');
+                return;
+            }
+            document.getElementById('adminOverlay').classList.toggle('show');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminError').textContent = '';
+            document.getElementById('adminAttempts').textContent = 'Percobaan tersisa: ' + adminAttempts;
+            document.getElementById('adminPassword').focus();
+        }
+
+        function checkAdminPassword() {
+            const input = document.getElementById('adminPassword').value.trim();
+
+            if (!input) {
+                document.getElementById('adminError').textContent = '⚠️ Masukkan kata sandi!';
+                return;
+            }
+
+            if (input === CORRECT_PASSWORD) {
+                isAdminMode = true;
+                document.getElementById('adminError').textContent = '✅ Akses diberikan!';
+                document.getElementById('adminError').style.color = '#22c55e';
+                setTimeout(() => {
+                    document.getElementById('adminOverlay').classList.remove('show');
+                    showToast('🔓 Mode admin aktif!', 'success');
+                    document.getElementById('sliderUploadArea').classList.add('show');
+                    document.getElementById('logoUploadOverlay').classList.add('show');
+                    document.getElementById('editDescBtn').style.display = 'inline-block';
+                    renderProperties();
+                }, 300);
+            } else {
+                adminAttempts--;
+                document.getElementById('adminAttempts').textContent = 'Percobaan tersisa: ' + adminAttempts;
+                document.getElementById('adminError').textContent = '❌ Kata sandi salah!';
+                document.getElementById('adminError').style.color = '#ef4444';
+                document.getElementById('adminPassword').value = '';
+
+                if (adminAttempts <= 0) {
+                    document.getElementById('adminError').textContent = '🔒 Terkunci! Hubungi admin.';
+                    document.getElementById('adminPassword').disabled = true;
+                    document.querySelector('.modal button').disabled = true;
+                }
+            }
+        }
+
+        // ============================================================
+        // CRUD
+        // ============================================================
+        function editProperty(id) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+            const p = properties.find(prop => prop.id === id);
+            if (!p) return;
+
+            const newNama = prompt('Nama properti:', p.nama);
+            if (newNama !== null && newNama.trim()) p.nama = newNama.trim() || p.nama;
+
+            const newHarga = prompt('Harga (Rp):', p.harga);
+            if (newHarga !== null) p.harga = parseInt(newHarga) || p.harga;
+
+            const newStatus = prompt('Status (tersedia/terisi/kosong):', p.status);
+            if (newStatus !== null) p.status = ['tersedia', 'terisi', 'kosong'].includes(newStatus) ? newStatus : p.status;
+
+            const newSubsidi = confirm('Apakah properti ini subsidi? (OK=Ya, Cancel=Tidak)');
+            p.subsidi = newSubsidi;
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        p.gambar = ev.target.result;
+                        saveProperties();
+                        renderProperties();
+                        showToast('✅ Gambar properti diupdate!', 'success');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            fileInput.click();
+
+            saveProperties();
+            renderProperties();
+            showToast('✅ Properti diupdate!', 'success');
+        }
+
+        function deleteProperty(id) {
+            if (!isAdminMode) {
+                showToast('🔒 Aktifkan mode admin dulu!', 'warning');
+                return;
+            }
+            const p = properties.find(prop => prop.id === id);
+            if (!p) return;
+            if (confirm(`Yakin hapus properti "${p.nama}"?`)) {
+                properties = properties.filter(prop => prop.id !== id);
+                saveProperties();
+                renderProperties();
+                showToast('🗑️ Properti dihapus!', 'error');
+            }
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        function showToast(msg, type = 'info') {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s';
+                setTimeout(() => toast.remove(), 600);
+            }, 2500);
+        }
+
+        // ============================================================
+        // EXPOSE GLOBAL
+        // ============================================================
+        window.setFilter = setFilter;
+        window.filterProperties = filterProperties;
+        window.toggleAdmin = toggleAdmin;
+        window.checkAdminPassword = checkAdminPassword;
+        window.editProperty = editProperty;
+        window.deleteProperty = deleteProperty;
+        window.showToast = showToast;
+        window.uploadLogo = uploadLogo;
+        window.removeLogo = removeLogo;
+        window.uploadSliderImages = uploadSliderImages;
+        window.removeAllSlides = removeAllSlides;
+        window.moveSlide = moveSlide;
+        window.goToSlide = goToSlide;
+        window.editAbout = editAbout;
+        window.saveAboutEdit = saveAboutEdit;
+        window.cancelAboutEdit = cancelAboutEdit;
+        window.editAboutDesc = editAboutDesc;
+        window.saveAboutDesc = saveAboutDesc;
+        window.cancelAboutDesc = cancelAboutDesc;
+        window.editHero = editHero;
+        window.loadHero = loadHero;
+        window.copyAlamat = copyAlamat;
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        loadProperties();
+
+        document.getElementById('aboutEditInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') saveAboutEdit();
+            if (e.key === 'Escape') cancelAboutEdit();
+        });
+
+        // Auto-slide
+        setInterval(() => {
+            if (slideImages.length > 1) {
+                moveSlide(1);
+            }
+        }, 5000);
+
+        console.log('🏠 PANDAWA LAND 3 — Perumahan Eksklusif');
+        console.log('🔒 Klik logo atau ikon user-shield untuk admin');
+        console.log('🔑 Password: ' + CORRECT_PASSWORD);
+        console.log('📋 ' + properties.length + ' properti dimuat');
+        console.log('🖼️ Slider foto bisa digeser');
+        console.log('🏛️ Deskripsi Pandawa bisa diedit oleh admin');
+        console.log('✏️ Hero title, alamat, badge bisa diedit oleh admin');
+        console.log('💾 Auto Save: AKTIF — Data tidak akan pernah hilang!');
+    </script>
+</body>
+</html>
